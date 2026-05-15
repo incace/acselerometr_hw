@@ -1,0 +1,26 @@
+syntax = "proto3";
+
+option java_package = "com.acselerometer.proto";
+option java_outer_classname = "AccelerometerProto";
+option java_multiple_files = false;
+
+package acselerometer;
+
+service AccelerometerService {
+  rpc StreamAccelData(stream AccelPacket) returns (stream AccelModule);
+}
+
+message AccelPacket {
+  int64  timestamp = 1;
+  float  x         = 2;
+  float  y         = 3;
+  float  z         = 4;
+  string version   = 5;
+  string api_key   = 6;
+}
+
+message AccelModule {
+  int64  timestamp = 1;
+  float  module    = 2;
+  string version   = 3;
+}

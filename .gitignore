@@ -1,0 +1,11 @@
+build/
+accel/
+certs/
+*.o
+*.a
+*.so
+*.log
+*.pem
+*.crt
+*.key
+*.srl
